@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HDM — The Hesitation Diagnostic Model</title>
+<meta name="description" content="A 12-question diagnostic across four domains — Cognitive, Emotional, Behavioural, Environmental — that reveals where your hesitation comes from, instantly.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <div class="brand"><span class="brand-mark"></span> HDM — The Hesitation Diagnostic Model</div>
+    <div style="display:flex; align-items:center; gap:24px;">
+      <a href="https://hesitationdiagnostic.com/" class="daas-link">← Data As A Service</a>
+      <a href="https://tally.so/r/xXlvYE" class="header-cta btn btn-outline">Take the assessment</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">12 questions · 4 domains · one instant answer</span>
+        <h1>Find out where your <em>hesitation</em> comes from.</h1>
+        <p class="hero-sub">HDM is a short diagnostic across four domains — Cognitive, Emotional, Behavioural, and Environmental. Answer 12 questions and see your dominant domain instantly, with specific micro-steps to work with it — no waiting on an inbox.</p>
+        <div class="hero-actions">
+          <!-- TODO: replace # with your real Tally form URL -->
+          <a href="https://tally.so/r/xXlvYE" id="start" class="btn btn-primary">Take the assessment →</a>
+          <span class="hero-note">Takes about 3 minutes</span>
+        </div>
+        <div class="legend">
+          <span class="legend-item"><span class="legend-dot" style="background:var(--cognitive)"></span>Cognitive</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--emotional)"></span>Emotional</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--behavioural)"></span>Behavioural</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--environmental)"></span>Environmental</span>
+        </div>
+      </div>
+
+      <!-- Signature element: a radar chart — the exact shape the
+           assessment itself produces, with the dominant vertex marked -->
+      <div class="radar-wrap" aria-hidden="true">
+        <svg viewBox="0 0 300 300">
+          <circle class="radar-ring" cx="150" cy="150" r="36"></circle>
+          <circle class="radar-ring" cx="150" cy="150" r="73"></circle>
+          <circle class="radar-ring" cx="150" cy="150" r="110"></circle>
+          <line class="radar-axis" x1="150" y1="150" x2="150" y2="40"></line>
+          <line class="radar-axis" x1="150" y1="150" x2="260" y2="150"></line>
+          <line class="radar-axis" x1="150" y1="150" x2="150" y2="260"></line>
+          <line class="radar-axis" x1="150" y1="150" x2="40" y2="150"></line>
+
+          <polygon class="radar-shape" points="150,95 196,150 150,251 86,150"></polygon>
+
+          <g class="radar-point" style="animation-delay:.5s">
+            <circle cx="150" cy="95" r="5" fill="#34479B"></circle>
+          </g>
+          <g class="radar-point" style="animation-delay:.65s">
+            <circle cx="196" cy="150" r="5" fill="#B8384F"></circle>
+          </g>
+          <g class="radar-point dominant" style="animation-delay:.8s">
+            <circle cx="150" cy="251" r="5" fill="#B3791A"></circle>
+          </g>
+          <g class="radar-point" style="animation-delay:.95s">
+            <circle cx="86" cy="150" r="5" fill="#3D7A54"></circle>
+          </g>
+
+          <text class="radar-label" x="150" y="28" text-anchor="middle">Cognitive</text>
+          <text class="radar-label" x="272" y="154" text-anchor="start">Emotional</text>
+          <text class="radar-label" x="150" y="282" text-anchor="middle">Behavioural</text>
+          <text class="radar-label" x="28" y="154" text-anchor="end">Environmental</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="section-line">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">How it works</span>
+        <h2>Three minutes in, one clear answer out</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <h3>Answer 12 questions</h3>
+          <p>Rate 12 short statements from Strongly Disagree to Strongly Agree — three questions for each of the four domains.</p>
+        </div>
+        <div class="step reveal">
+          <h3>We score all four domains</h3>
+          <p>Your answers are totalled per domain the moment you submit. Whichever domain scores highest is your dominant pattern.</p>
+        </div>
+        <div class="step reveal">
+          <h3>See your result instantly</h3>
+          <p>The moment you submit, your result appears right on screen: scores across all four domains, your dominant one, and specific micro-steps. A copy is also emailed to you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ THE FOUR DOMAINS ============ -->
+  <section>
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">The four domains</span>
+        <h2>Every response pattern lives in one of these</h2>
+      </div>
+      <div class="domain-grid">
+        <div class="domain-card cognitive reveal">
+          <span class="dot"></span>
+          <h3>Cognitive</h3>
+          <p>You hesitate by overthinking — analysis, second-guessing, and the stories you tell yourself before you'll commit.</p>
+        </div>
+        <div class="domain-card emotional reveal">
+          <span class="dot"></span>
+          <h3>Emotional</h3>
+          <p>You hesitate by feeling first — fear, doubt, or discomfort shows up before the action does.</p>
+        </div>
+        <div class="domain-card behavioural reveal">
+          <span class="dot"></span>
+          <h3>Behavioural</h3>
+          <p>You hesitate through motion — busywork and small tasks fill the space where the real action should be.</p>
+        </div>
+        <div class="domain-card environmental reveal">
+          <span class="dot"></span>
+          <h3>Environmental</h3>
+          <p>You hesitate by waiting — for the right time, permission, or conditions from people and circumstances around you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REPORT PREVIEW ============ -->
+  <section class="section-line">
+    <div class="container">
+      <div class="hero-grid" style="align-items:center;">
+        <div class="reveal">
+          <span class="eyebrow">What you see the moment you submit</span>
+          <h2>Your scores, your dominant domain, and what to do next</h2>
+          <p>No vague personality label. Your result shows exactly how you scored across all four domains, names your dominant one plainly, and gives you specific, small steps to build more balance — not a lecture, a starting point.</p>
+        </div>
+        <div class="report-mock reveal">
+          <div class="rm-head"><span>YOUR RESULT</span><span>••• sent in 4s</span></div>
+          <div class="rm-bar-row"><span class="rm-label">Cognitive</span><div class="rm-bar-track"><div class="rm-bar-fill" style="width:50%; background:var(--cognitive)"></div></div><span class="rm-score">7/15</span></div>
+          <div class="rm-bar-row"><span class="rm-label">Emotional</span><div class="rm-bar-track"><div class="rm-bar-fill" style="width:40%; background:var(--emotional)"></div></div><span class="rm-score">6/15</span></div>
+          <div class="rm-bar-row"><span class="rm-label">Behavioural</span><div class="rm-bar-track"><div class="rm-bar-fill" style="width:87%; background:var(--behavioural)"></div></div><span class="rm-score">13/15</span></div>
+          <div class="rm-bar-row"><span class="rm-label">Environmental</span><div class="rm-bar-track"><div class="rm-bar-fill" style="width:60%; background:var(--environmental)"></div></div><span class="rm-score">9/15</span></div>
+          <div class="rm-verdict">Dominant domain: <b>Behavioural.</b> This is where your hesitation comes from — three micro-steps to work with it are shown instantly.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ UPSELL ============ -->
+  <section>
+    <div class="container">
+      <div class="upsell-band reveal">
+        <div>
+          <span class="eyebrow" style="color:rgba(255,255,255,0.55);">For teams and organizations</span>
+          <h3>See your whole team's dominant domains, not just your own.</h3>
+          <p>Once you have your result, you can opt in to send this same diagnostic to your team and get an aggregated view of your organization's dominant domain.</p>
+        </div>
+        <!-- TODO: replace # with your real Paystack payment page link -->
+        <a href="#" class="btn btn-primary">Unlock team diagnostic →</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container footer-row">
+    <span>© <span id="year"></span> HDM — The Hesitation Diagnostic Model</span>
+    <span>Cognitive · Emotional · Behavioural · Environmental</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
