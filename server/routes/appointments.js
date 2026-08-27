@@ -3,7 +3,6 @@ const router = express.Router();
 const { pool } = require('../db');
 const { sendClientConfirmation, sendAdminNotification } = require('../mailer');
 
-// Keep this in sync with the slots listed in appointment.html
 const ALL_SLOTS = [
   '9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM',
   '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM',
@@ -11,8 +10,6 @@ const ALL_SLOTS = [
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// GET /api/appointments/availability?date=YYYY-MM-DD
-// Tells the frontend which slots are already taken for a given date.
 router.get('/availability', async (req, res) => {
   const { date } = req.query;
   if (!date) return res.status(400).json({ error: 'date is required.' });
@@ -31,10 +28,6 @@ router.get('/availability', async (req, res) => {
   }
 });
 
-// POST /api/appointments
-// Creates a booking, guarding against a double-booked slot, then
-// emails both the client and the admin. The booking is still saved
-// even if the emails fail to send — email delivery never blocks storage.
 router.post('/', async (req, res) => {
   const { name, organization, email, phone, interest, date, time_slot, message } = req.body || {};
 
@@ -68,8 +61,6 @@ router.post('/', async (req, res) => {
       await sendClientConfirmation(booking);
       await sendAdminNotification(booking);
     } catch (err) {
-      // Don't fail the booking just because email delivery had a problem —
-      // log it so you can spot misconfigured SMTP credentials.
       console.error('Email send failed:', err.message);
     }
 
@@ -80,8 +71,6 @@ router.post('/', async (req, res) => {
   }
 });
 
-// GET /api/appointments  (admin only, header: x-admin-key)
-// Lists all bookings, newest first.
 router.get('/', async (req, res) => {
   if (!process.env.ADMIN_KEY || req.header('x-admin-key') !== process.env.ADMIN_KEY) {
     return res.status(401).json({ error: 'Unauthorized.' });

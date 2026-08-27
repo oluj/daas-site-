@@ -1,7 +1,7 @@
 {
   "name": "daas-appointments-server",
   "version": "1.0.0",
-  "description": "Backend for Data As A Service Ltd — appointment booking API and static site host",
+  "description": "Backend for Data As A Service Ltd — appointment booking, partner inquiries, newsletter, and static site host",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

@@ -21,10 +21,6 @@ app.use('/api/newsletter', newsletterRouter);
 // other pages live one directory up from /server).
 app.use(express.static(path.join(__dirname, '..')));
 
-// Make sure the database is reachable and the tables exist before we
-// start accepting requests — this is the step that fails loudly if
-// DATABASE_URL is missing or wrong, instead of failing silently later
-// on the first booking someone submits.
 initDb()
   .then(() => {
     app.listen(PORT, () => {

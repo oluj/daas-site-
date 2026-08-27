@@ -3,7 +3,7 @@
    Handles: sticky header state, mobile nav, scroll-reveal,
    active nav link, filters, and the appointment/partner/
    newsletter forms — all three post to the Node/Express
-   backend in /server (see FORM_ENDPOINTS below).
+   backend in /server.
    ============================================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -83,9 +83,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const dateInput = document.querySelector('#a-date');
   let selectedSlot = null;
 
-  // Ask the backend which slots are already booked for the chosen date,
-  // and grey out anything taken. Falls back to "everything available"
-  // if the API isn't reachable (e.g. you're only viewing the static files).
   async function refreshAvailability(date) {
     if (!slotGrid || !date) return;
     slotGrid.querySelectorAll('.slot').forEach(s => {
@@ -103,7 +100,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     } catch (err) {
-      // Backend not running — leave all slots selectable.
       console.warn('Could not reach availability API:', err.message);
     }
   }
@@ -125,46 +121,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ---------- Form validation + submit ---------- */
-  // Each data-validate value maps to a real backend endpoint (see /server).
   const FORM_ENDPOINTS = {
-    appointment: {
-      url: '/api/appointments',
-      buildPayload: (form) => ({
-        name: form.querySelector('#a-name').value.trim(),
-        organization: form.querySelector('#a-org').value.trim(),
-        email: form.querySelector('#a-email').value.trim(),
-        phone: form.querySelector('#a-phone').value.trim(),
-        interest: form.querySelector('#a-interest').value,
-        date: form.querySelector('#a-date').value,
-        time_slot: selectedSlot,
-        message: form.querySelector('#a-message').value.trim(),
-      }),
-      sendingText: 'Sending…',
-      idleText: 'Request appointment',
-      onFailure: (res, payload) => {
-        if (res.status === 409) refreshAvailability(payload.date); // slot taken — refresh grid
-      },
-    },
-    partner: {
-      url: '/api/partners',
-      buildPayload: (form) => ({
-        name: form.querySelector('#p-name').value.trim(),
-        organization: form.querySelector('#p-org').value.trim(),
-        email: form.querySelector('#p-email').value.trim(),
-        partnership_type: form.querySelector('#p-type').value,
-        message: form.querySelector('#p-message').value.trim(),
-      }),
-      sendingText: 'Sending…',
-      idleText: 'Send partnership inquiry',
-    },
-    newsletter: {
-      url: '/api/newsletter',
-      buildPayload: (form) => ({
-        email: form.querySelector('input[type="email"]').value.trim(),
-      }),
-      sendingText: 'Subscribing…',
-      idleText: 'Subscribe',
-    },
+    appointment: '/api/appointments',
+    partner: '/api/partners',
+    newsletter: '/api/newsletter',
   };
 
   const forms = document.querySelectorAll('form[data-validate]');
@@ -173,7 +133,6 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       let valid = true;
 
-      // Required field check
       form.querySelectorAll('[required]').forEach(input => {
         const field = input.closest('.field');
         if (!field) return;
@@ -182,7 +141,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (isEmpty) valid = false;
       });
 
-      // Appointment page: require a time slot too
       if (form.dataset.validate === 'appointment') {
         const slotError = document.querySelector('#slot-error');
         if (!selectedSlot) {
@@ -206,25 +164,55 @@ document.addEventListener('DOMContentLoaded', () => {
         banner.textContent = msg;
       };
 
-      const config = FORM_ENDPOINTS[form.dataset.validate];
-      if (!config) return; // unknown form type — nothing to submit to
+      const endpoint = FORM_ENDPOINTS[form.dataset.validate];
+      let payload = {};
 
-      const payload = config.buildPayload(form);
+      if (form.dataset.validate === 'appointment') {
+        payload = {
+          name: form.querySelector('#a-name').value.trim(),
+          organization: form.querySelector('#a-org').value.trim(),
+          email: form.querySelector('#a-email').value.trim(),
+          phone: form.querySelector('#a-phone').value.trim(),
+          interest: form.querySelector('#a-interest').value,
+          date: form.querySelector('#a-date').value,
+          time_slot: selectedSlot,
+          message: form.querySelector('#a-message').value.trim(),
+        };
+      } else if (form.dataset.validate === 'partner') {
+        payload = {
+          name: form.querySelector('#p-name').value.trim(),
+          organization: form.querySelector('#p-org').value.trim(),
+          email: form.querySelector('#p-email').value.trim(),
+          partnership_type: form.querySelector('#p-type').value,
+          message: form.querySelector('#p-message').value.trim(),
+        };
+      } else if (form.dataset.validate === 'newsletter') {
+        payload = {
+          email: form.querySelector('#n-email').value.trim(),
+        };
+      }
 
-      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = config.sendingText; }
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending…'; }
 
       try {
-        const res = await fetch(config.url, {
+        const res = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
         });
-        const data = await res.json().catch(() => ({}));
+        const data = await res.json();
 
         if (!res.ok) {
           showError(data.error || 'Something went wrong. Please try again.');
-          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = config.idleText; }
-          if (config.onFailure) config.onFailure(res, payload);
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = form.dataset.validate === 'appointment' ? 'Request appointment'
+              : form.dataset.validate === 'partner' ? 'Send partnership inquiry'
+              : 'Subscribe';
+          }
+          if (res.status === 409 && form.dataset.validate === 'appointment') {
+            refreshAvailability(payload.date);
+          }
           return;
         }
 
@@ -233,11 +221,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (success) success.classList.add('show');
       } catch (err) {
         showError('Could not reach the server. Is it running?');
-        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = config.idleText; }
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Try again'; }
       }
     });
 
-    // clear invalid state as user types
     form.querySelectorAll('input, textarea, select').forEach(input => {
       input.addEventListener('input', () => {
         const field = input.closest('.field');

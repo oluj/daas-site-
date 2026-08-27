@@ -43,7 +43,7 @@
 }
 
 *, *::before, *::after{ box-sizing: border-box; }
-html{ scroll-behavior: smooth; }
+html{ scroll-behavior: smooth; overflow-x: hidden; }
 @media (prefers-reduced-motion: reduce){
   html{ scroll-behavior: auto; }
   *, *::before, *::after{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
@@ -60,7 +60,6 @@ body{
   overflow-x: hidden;
 }
 
-/* faint grid backdrop across the whole site */
 body::before{
   content: "";
   position: fixed;
@@ -170,7 +169,6 @@ ul{ margin:0; padding:0; list-style:none; }
   border: 1px solid var(--border-strong);
   display: flex; align-items: center; justify-content: center;
   flex-shrink: 0;
-  /* Drop a logo image here — e.g. <img src="logo.svg" alt="Data As A Service Ltd"> */
 }
 .brand-mark svg{ width: 20px; height: 20px; }
 .brand-word{ font-family: var(--f-display); font-size: 16.5px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
@@ -316,7 +314,7 @@ section{ position: relative; padding: 100px 0; }
 }
 .pill:hover{ color: var(--text); border-color: var(--cyan); background: var(--cyan-soft); }
 
-/* value / feature rows with connecting line (used sparingly — content here is a real list, not decoration) */
+/* value / feature rows with connecting line */
 .trace-list{ position: relative; padding-left: 28px; }
 .trace-list::before{ content:""; position:absolute; left: 5px; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(var(--amber), transparent 92%); }
 .trace-item{ position: relative; padding-bottom: 30px; }

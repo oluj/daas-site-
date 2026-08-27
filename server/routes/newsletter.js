@@ -5,9 +5,6 @@ const { sendNewsletterWelcome } = require('../mailer');
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// POST /api/newsletter
-// Adds an email to the subscriber list (idempotent — subscribing twice
-// isn't an error) and sends a short welcome email.
 router.post('/', async (req, res) => {
   const { email } = req.body || {};
 
@@ -27,8 +24,6 @@ router.post('/', async (req, res) => {
       }
     }
 
-    // Return success either way — from the subscriber's point of view,
-    // "you're on the list" is true whether this is a new or repeat signup.
     res.status(201).json({ success: true });
   } catch (err) {
     console.error('Newsletter signup failed:', err.message);
@@ -36,7 +31,6 @@ router.post('/', async (req, res) => {
   }
 });
 
-// GET /api/newsletter  (admin only, header: x-admin-key)
 router.get('/', async (req, res) => {
   if (!process.env.ADMIN_KEY || req.header('x-admin-key') !== process.env.ADMIN_KEY) {
     return res.status(401).json({ error: 'Unauthorized.' });

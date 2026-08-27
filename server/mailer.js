@@ -1,18 +1,9 @@
-// Sends the two emails a booking triggers: a confirmation to the client,
-// and a notification to the admin inbox. Both go through the same SMTP
-// account, configured entirely via environment variables (see .env.example)
-// so you never hardcode credentials into the codebase.
-//
-// Works with Gmail (using an App Password), a transactional provider like
-// Resend/SendGrid/Mailgun's SMTP endpoint, or your own mail server —
-// anything that speaks SMTP.
-
 const nodemailer = require('nodemailer');
 
 const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST,
   port: Number(process.env.SMTP_PORT || 587),
-  secure: Number(process.env.SMTP_PORT) === 465, // true for port 465, false for 587/25
+  secure: Number(process.env.SMTP_PORT) === 465,
   auth: {
     user: process.env.SMTP_USER,
     pass: process.env.SMTP_PASS,
@@ -68,12 +59,9 @@ async function sendPartnerConfirmation(inquiry) {
     text: [
       `Hi ${inquiry.name},`,
       '',
-      `Thanks for your interest in partnering with Data As A Service Ltd as a ${inquiry.partnership_type.toLowerCase()}.`,
+      `Thanks for your interest in partnering with Data As A Service Ltd.`,
       '',
-      `Here's what you sent us:`,
-      `"${inquiry.message}"`,
-      '',
-      `Our partnerships team will review this and get back to you shortly.`,
+      `We've received your inquiry (${inquiry.partnership_type}) and our partnerships team will be in touch shortly.`,
       '',
       '— Data As A Service Ltd',
     ].join('\n'),
@@ -86,7 +74,7 @@ async function sendPartnerAdminNotification(inquiry) {
     to: process.env.ADMIN_EMAIL,
     subject: `New partner inquiry: ${inquiry.name} (${inquiry.organization})`,
     text: [
-      'New partnership inquiry:',
+      'New partner inquiry:',
       '',
       `Name: ${inquiry.name}`,
       `Organization: ${inquiry.organization}`,
@@ -101,11 +89,11 @@ async function sendNewsletterWelcome(subscriber) {
   await transporter.sendMail({
     from: process.env.SMTP_FROM || process.env.SMTP_USER,
     to: subscriber.email,
-    subject: "You're subscribed — Data As A Service Ltd",
+    subject: 'You\'re subscribed — Data As A Service Ltd',
     text: [
-      `Thanks for subscribing to infrastructure insights from Data As A Service Ltd.`,
+      `Hi,`,
       '',
-      `We'll send occasional updates — no spam. You can unsubscribe any time by replying to one of our emails.`,
+      `You're now subscribed to occasional infrastructure insights from Data As A Service Ltd.`,
       '',
       '— Data As A Service Ltd',
     ].join('\n'),

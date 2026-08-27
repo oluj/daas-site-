@@ -5,9 +5,6 @@ const { sendPartnerConfirmation, sendPartnerAdminNotification } = require('../ma
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// POST /api/partners
-// Creates a partner inquiry, saves it, then emails the submitter a
-// short confirmation and emails the admin the full details.
 router.post('/', async (req, res) => {
   const { name, organization, email, partnership_type, message } = req.body || {};
 
@@ -30,7 +27,6 @@ router.post('/', async (req, res) => {
       await sendPartnerConfirmation(inquiry);
       await sendPartnerAdminNotification(inquiry);
     } catch (err) {
-      // The inquiry is still saved even if email delivery has a problem.
       console.error('Email send failed:', err.message);
     }
 
@@ -41,7 +37,6 @@ router.post('/', async (req, res) => {
   }
 });
 
-// GET /api/partners  (admin only, header: x-admin-key)
 router.get('/', async (req, res) => {
   if (!process.env.ADMIN_KEY || req.header('x-admin-key') !== process.env.ADMIN_KEY) {
     return res.status(401).json({ error: 'Unauthorized.' });
