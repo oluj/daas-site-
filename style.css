@@ -497,3 +497,5 @@ footer{
 
 .media-block img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
 .media-block:has(img)::after{content:none}
+
+@media (max-width: 920px){ .nav-cta .btn-primary{display:none} .nav-links{top:100%;bottom:auto;height:calc(100vh - 80px);height:calc(100dvh - 80px)} }
