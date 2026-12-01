@@ -494,3 +494,6 @@ footer{
   .slot-grid{ grid-template-columns: repeat(2,1fr); }
   .form-panel{ padding: 26px; }
 }
+
+.media-block img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+.media-block:has(img)::after{content:none}
