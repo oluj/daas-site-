@@ -52,12 +52,12 @@
   <section class="page-header">
     <div class="container">
       <div class="breadcrumb"><a href="index.html">Home</a> / Projects</div>
-      <span class="eyebrow">Selected work</span>
+      <span class="eyebrow">What we build</span>
       <h1>Platforms that change how institutions work</h1>
-      <p class="hero-sub" style="max-width:62ch">Anyone can build a website. What we build is the system behind it: patients booking doctors and screenings online, hospitals referring patients and sharing scarce resources, and dashboards that give management live data to plan with.</p>
+      <p class="hero-sub" style="max-width:62ch">Anyone can build a website. What we build is the system behind it: patients booking doctors and screenings online, hospitals referring patients and sharing scarce resources, and dashboards that give management live data to plan with. Each project below starts with the problem it solves.</p>
       <div class="stat-strip">
         <div><strong>864</strong><span>hospitals in the network database</span></div>
-        <div><strong>30</strong><span>facilities onboarded on the Lagos State pilot</span></div>
+        <div><strong>30</strong><span>facilities onboarded in the first pilot</span></div>
         <div><strong>2</strong><span>cities: Lagos and Abuja</span></div>
         <div><strong>10+</strong><span>platforms live, built by one team</span></div>
       </div>
@@ -69,43 +69,43 @@
       <div class="filter-row" data-filter-group=".project-card">
         <button class="filter-btn active" data-cat="all">All</button>
         <button class="filter-btn" data-cat="healthcare">Healthcare</button>
-        <button class="filter-btn" data-cat="government">Government</button>
+        <button class="filter-btn" data-cat="government">Public sector</button>
         <button class="filter-btn" data-cat="fintech">Fintech &amp; Compliance</button>
         <button class="filter-btn" data-cat="ai">AI &amp; Automation</button>
       </div>
 
       <div class="grid grid-2">
         <div class="card project-card reveal" data-cat="healthcare">
-          <div class="media-block"><img src="lasaec-referral.png" alt="Lagos Hospital Referral Network screenshot" loading="lazy"></div>
           <div class="tag-row"><span class="tag">Healthcare</span><span class="tag">Referral network</span><span class="badge">Pilot approved</span></div>
-          <h3>Lagos Hospital Referral Network</h3>
-          <p>A hospital-to-hospital referral and resource-sharing platform. It finds the right facility by specialty first, then ranks by distance, and tracks every referral until the patient outcome is recorded.</p>
-          <ul class="feat-list"><li>Full lifecycle with timestamps and who did each step: Sent, Accepted, In transit, Arrived, Closed, Outcome recorded</li><li>SBAR handover view with response time, working diagnosis, pending tests and an escalation-risk flag</li><li>Auto-assigns the nearest qualifying facility when the first choice is unavailable</li><li>Offline referral by USSD short code for hospitals with poor data coverage</li><li>Shares blood, equipment, ambulances and theatre capacity between facilities</li></ul>
-          <div class="meta-row"><span>30 facilities onboarded &middot; pilot approved by the LASAEC Medical Director</span></div>
+          <h3>Hospital Referral &amp; Resource-Sharing Network</h3>
+          <p><strong style="color:var(--text)">The problem.</strong> In an emergency, a patient is sent to a hospital that may not have the specialty or the capacity, and nobody can see what happened afterwards.</p>
+          <p style="margin:14px 0 0"><strong style="color:var(--text)">What we built.</strong></p>
+          <ul class="feat-list"><li>Specialty-first matching, then distance ranking, so the right facility is found first</li><li>Full referral lifecycle with timestamps and who did each step: Sent, Accepted, In transit, Arrived, Closed, Outcome recorded</li><li>SBAR handover view showing response time, working diagnosis, pending tests and an escalation-risk flag</li><li>Auto-assigns the nearest qualifying facility when the first choice is unavailable</li><li>Offline referral by USSD short code for hospitals with poor data coverage</li><li>Management dashboard with live status and accountability tracking, plus sharing of blood, equipment, ambulances and theatre capacity</li></ul>
+          <div class="meta-row"><span>30 facilities onboarded in the first pilot</span></div>
         </div>
         <div class="card project-card reveal" data-cat="healthcare">
-          <div class="media-block" data-label="Appointments &middot; Screening &middot; Admin dashboard"></div>
           <div class="tag-row"><span class="tag">Healthcare</span><span class="tag">Patient access</span><span class="badge">Live</span></div>
-          <h3>Orchid Road General Hospital</h3>
-          <p>A Lagos State general hospital moved online: patients book doctors and preventive health screenings from the website, and staff run everything from one dashboard.</p>
-          <ul class="feat-list"><li>Online doctor appointments and screening-package bookings, with no phone queue</li><li>Unified admin dashboard for news, gallery, projects, enquiries, appointments and screenings</li><li>Three-tier role-based access: super admin, content editor and front desk</li><li>When a requested specialty is unavailable, the appointment is automatically checked against the referral network</li><li>Image uploads and 14+ public pages that staff update without a developer</li></ul>
-          <div class="meta-row"><span>orchidroadgeneralhospital.org.ng</span></div>
+          <h3>Online Doctor Appointments &amp; Screening Bookings</h3>
+          <p><strong style="color:var(--text)">The problem.</strong> Patients queue or phone to see a doctor or book a health check, front-desk staff manage it on paper, and any change to the website needs a developer.</p>
+          <p style="margin:14px 0 0"><strong style="color:var(--text)">What we built.</strong></p>
+          <ul class="feat-list"><li>Online doctor appointments and preventive-screening package bookings</li><li>One admin dashboard for news, gallery, enquiries, appointments and screenings</li><li>Three-tier role-based access: super admin, content editor and front desk</li><li>When a requested specialty is unavailable, the request is automatically checked against the referral network instead of being lost</li><li>Staff update images and content themselves, with no developer needed</li></ul>
+          <div class="meta-row"><span>Live in a general hospital</span></div>
         </div>
         <div class="card project-card reveal" data-cat="government">
-          <div class="media-block"><img src="lasaec-website.png" alt="LASAEC Digital Ecosystem screenshot" loading="lazy"></div>
-          <div class="tag-row"><span class="tag">Government</span><span class="tag">Healthcare</span><span class="badge">Live</span></div>
-          <h3>LASAEC Digital Ecosystem</h3>
-          <p>The full online presence of the Lagos State Accident &amp; Emergency Centre, run as a platform rather than a brochure site.</p>
-          <ul class="feat-list"><li>20+ pages with five independent content systems: News, Projects, Friends of LASAEC, Lives Saved, Our People</li><li>Multiple admin dashboards with a complete Node/Postgres backend</li><li>Transactional email, analytics, rate limiting and uptime monitoring</li><li>The architecture and design system reused for other Lagos State hospitals</li></ul>
-          <div class="meta-row"><span>lasaec.org.ng</span></div>
+          <div class="tag-row"><span class="tag">Public sector</span><span class="tag">Platform</span><span class="badge">Live</span></div>
+          <h3>Institutional Platform with Built-in Content Systems</h3>
+          <p><strong style="color:var(--text)">The problem.</strong> A public institution&rsquo;s website goes stale because every update needs a developer, and it cannot show the impact of its work.</p>
+          <p style="margin:14px 0 0"><strong style="color:var(--text)">What we built.</strong></p>
+          <ul class="feat-list"><li>Five independent content systems: news, projects, supporters, lives saved and people</li><li>Multiple admin dashboards on a complete Node/Postgres backend</li><li>Transactional email, analytics, rate limiting and uptime monitoring built in</li><li>A reusable architecture and design system, already redeployed for other institutions</li></ul>
+          <div class="meta-row"><span>20+ pages &middot; self-managed by staff</span></div>
         </div>
         <div class="card project-card reveal" data-cat="healthcare">
-          <div class="media-block" data-label="Resource sharing &middot; Verified facilities"></div>
           <div class="tag-row"><span class="tag">Healthcare</span><span class="tag">Network</span><span class="badge">Onboarding</span></div>
           <h3>Private Hospital Resource-Sharing Network</h3>
-          <p>A network that lets hospitals concentrate on what they do best and rely on each other for the rest, built for private facilities with open onboarding.</p>
-          <ul class="feat-list"><li>864 hospitals in the facility database</li><li>Self-registration with manual verification against the HEFAMAA licence number</li><li>Tiered visibility: facilities signal accepting or not accepting per specialty without exposing raw bed counts</li><li>Resource sharing beyond referrals: blood, scarce medicines, theatres and recovery rooms</li></ul>
-          <div class="meta-row"><span>Lagos &middot; onboarding now</span></div>
+          <p><strong style="color:var(--text)">The problem.</strong> Hospitals are not self-sufficient, yet competing private hospitals will not reveal their real capacity to each other.</p>
+          <p style="margin:14px 0 0"><strong style="color:var(--text)">What we built.</strong></p>
+          <ul class="feat-list"><li>Facility database of 864 hospitals with open onboarding</li><li>Self-registration, then manual verification against the state licensing number</li><li>Tiered visibility: facilities signal accepting or not accepting per specialty without exposing raw bed counts</li><li>Sharing beyond referrals: blood, scarce medicines, theatres and recovery rooms</li></ul>
+          <div class="meta-row"><span>Onboarding now</span></div>
         </div>
       </div>
 
@@ -115,60 +115,60 @@
       </div>
       <div class="grid grid-3">
         <div class="card project-card reveal" data-cat="healthcare">
-          
-          <div class="tag-row"><span class="tag">Healthcare</span><span class="tag">Government</span><span class="badge">Presented</span></div>
-          <h3>Abuja Referral Network</h3>
-          <p>The referral platform adapted for the Federal Capital Territory, with its own database and national branding.</p>
-          <ul class="feat-list"><li>17 FCT and federal hospitals loaded</li><li>Presented to the FCT Hospitals Management Board</li><li>SMS/USSD offline route in progress</li></ul>
-          <div class="meta-row"><span>Abuja</span></div>
+          <div class="tag-row"><span class="tag">Healthcare</span><span class="tag">Replicable</span><span class="badge">Presented</span></div>
+          <h3>Referral Network for a Second City</h3>
+          <p><strong style="color:var(--text)">The problem.</strong> A proven system should not need to be rebuilt for every state.</p>
+          <p style="margin:14px 0 0"><strong style="color:var(--text)">What we built.</strong></p>
+          <ul class="feat-list"><li>The same platform redeployed with its own database and national branding</li><li>17 hospitals loaded, presented to the regulating board</li><li>Offline SMS/USSD route in progress</li></ul>
+          <div class="meta-row"><span>Proves the model replicates</span></div>
         </div>
         <div class="card project-card reveal" data-cat="ai">
-          
-          <div class="tag-row"><span class="tag">Government</span><span class="tag">AI</span><span class="badge">Live</span></div>
-          <h3>LSHSC Recruitment Portal</h3>
-          <p>End-to-end hiring for a state service commission: applications, documents, shortlisting and interviews.</p>
-          <ul class="feat-list"><li>Secure document storage for applicants</li><li>Bulk interview invitations by email and SMS</li><li>AI-generated board reports for decision makers</li></ul>
-          <div class="meta-row"><span>lshsc-site.onrender.com</span></div>
+          <div class="tag-row"><span class="tag">Public sector</span><span class="tag">AI</span><span class="badge">Live</span></div>
+          <h3>Recruitment &amp; Shortlisting Portal</h3>
+          <p><strong style="color:var(--text)">The problem.</strong> Mass recruitment is handled through paper and email, and the board gets no clear summary to decide on.</p>
+          <p style="margin:14px 0 0"><strong style="color:var(--text)">What we built.</strong></p>
+          <ul class="feat-list"><li>Online applications with secure document storage</li><li>Bulk interview invitations by email and SMS</li><li>AI-generated board reports that summarise candidates</li></ul>
+          <div class="meta-row"><span>Live</span></div>
         </div>
         <div class="card project-card reveal" data-cat="fintech">
-          
           <div class="tag-row"><span class="tag">Compliance</span><span class="tag">AI</span><span class="badge">Live prototype</span></div>
-          <h3>CBN Data Localization Audit Tool</h3>
-          <p>A self-assessment tool that turns a questionnaire into a structured compliance gap report for payment companies.</p>
-          <ul class="feat-list"><li>Questionnaire aligned to CBN circular PSS/DIR/PUB/CIR/001/004</li><li>AI-written gap reports with a person in the loop</li><li>Demo requested by the CBN Payments System Supervision Department</li></ul>
-          <div class="meta-row"><span>cbn-compliance-audit.onrender.com</span></div>
+          <h3>Data Localization Compliance Audit Tool</h3>
+          <p><strong style="color:var(--text)">The problem.</strong> Payment companies struggle to know where they fall short of the central bank&rsquo;s data-localization rules.</p>
+          <p style="margin:14px 0 0"><strong style="color:var(--text)">What we built.</strong></p>
+          <ul class="feat-list"><li>Structured questionnaire mapped to the regulator&rsquo;s circular</li><li>AI-written gap reports, with a person in the loop</li><li>Sold as a product, not hosting client data</li></ul>
+          <div class="meta-row"><span>Live prototype</span></div>
         </div>
         <div class="card project-card reveal" data-cat="fintech">
-          
           <div class="tag-row"><span class="tag">Fintech</span></div>
-          <h3>AfriFlow</h3>
-          <p>A payment orchestration API built for audit-readiness in the Nigerian regulatory context.</p>
+          <h3>Payment Orchestration API</h3>
+          <p><strong style="color:var(--text)">The problem.</strong> Payments fail silently, webhooks get spoofed, and finance teams cannot reconcile what happened.</p>
+          <p style="margin:14px 0 0"><strong style="color:var(--text)">What we built.</strong></p>
           <ul class="feat-list"><li>Paystack integration with HMAC-verified webhooks</li><li>Reconciliation of pending transactions</li><li>Rate limiting and an audit trail</li></ul>
           <div class="meta-row"><span>API platform</span></div>
         </div>
         <div class="card project-card reveal" data-cat="fintech">
-          
           <div class="tag-row"><span class="tag">Fintech</span><span class="tag">Creative economy</span></div>
-          <h3>RoyalSplit</h3>
-          <p>Royalty splitting and automatic payouts for African music collaborators.</p>
-          <ul class="feat-list"><li>Agree splits once, pay everyone automatically</li><li>Paystack-powered payouts</li><li>Submitted to the Founders Fund Africa Creative Economy Accelerator</li></ul>
-          <div class="meta-row"><span>royalsplit-frontend.onrender.com</span></div>
+          <h3>Royalty Split &amp; Automatic Payouts</h3>
+          <p><strong style="color:var(--text)">The problem.</strong> Collaborators on a song agree splits verbally and chase each other for payment.</p>
+          <p style="margin:14px 0 0"><strong style="color:var(--text)">What we built.</strong></p>
+          <ul class="feat-list"><li>Agree the split once and everyone is paid automatically</li><li>Paystack-powered payouts</li><li>Submitted to an Africa creative-economy accelerator</li></ul>
+          <div class="meta-row"><span>Live</span></div>
         </div>
         <div class="card project-card reveal" data-cat="government">
-          
-          <div class="tag-row"><span class="tag">Government</span><span class="tag">Compliance</span></div>
-          <h3>ZoneOps</h3>
-          <p>Compliance and stakeholder management for free zone operators.</p>
-          <ul class="feat-list"><li>Tracks tenant compliance obligations</li><li>One view of stakeholders and approvals</li><li>Proposal prepared for a major free zone developer</li></ul>
-          <div class="meta-row"><span>zoneops.onrender.com</span></div>
+          <div class="tag-row"><span class="tag">Compliance</span><span class="tag">Operations</span></div>
+          <h3>Free Zone Compliance &amp; Stakeholder Platform</h3>
+          <p><strong style="color:var(--text)">The problem.</strong> Free zone operators track tenant obligations and approvals across spreadsheets and email.</p>
+          <p style="margin:14px 0 0"><strong style="color:var(--text)">What we built.</strong></p>
+          <ul class="feat-list"><li>Tracks each tenant&rsquo;s compliance obligations</li><li>One view of stakeholders and approvals</li><li>Proposal package prepared for a major zone developer</li></ul>
+          <div class="meta-row"><span>Live</span></div>
         </div>
         <div class="card project-card reveal" data-cat="ai">
-          
           <div class="tag-row"><span class="tag">AI</span><span class="tag">Diagnostics</span><span class="badge">Live</span></div>
-          <h3>Hesitation Diagnostic</h3>
-          <p>A team diagnostic that turns survey responses into an AI-written report.</p>
-          <ul class="feat-list"><li>AI-generated team reports</li><li>Automatic three-month re-test reminders</li><li>Launched on Product Hunt</li></ul>
-          <div class="meta-row"><span>hesitationdiagnostic.com</span></div>
+          <h3>AI Team Diagnostic</h3>
+          <p><strong style="color:var(--text)">The problem.</strong> Teams sense something is wrong but cannot name it, or measure whether it improves.</p>
+          <p style="margin:14px 0 0"><strong style="color:var(--text)">What we built.</strong></p>
+          <ul class="feat-list"><li>Survey responses turned into an AI-written team report</li><li>Automatic three-month re-test reminders</li><li>Launched on Product Hunt</li></ul>
+          <div class="meta-row"><span>Live</span></div>
         </div>
       </div>
 
