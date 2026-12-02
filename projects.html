@@ -6,6 +6,16 @@
 <title>Projects — Data As A Service Ltd</title>
 <meta name="description" content="Case studies and projects delivered by Data As A Service Ltd across government, healthcare, finance, and enterprise infrastructure.">
 <link rel="stylesheet" href="style.css">
+<style>
+.stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:36px}
+.stat-strip strong{display:block;font-family:var(--f-display);font-size:34px;color:var(--amber);line-height:1.1}
+.stat-strip span{font-size:13.5px;color:#a9b2c7}
+.feat-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.feat-list li{position:relative;padding-left:20px;font-size:14.5px;color:#c3cadb;line-height:1.5}
+.feat-list li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:2px;background:var(--cyan)}
+.badge{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--amber);border:1px solid rgba(255,176,32,.4);padding:4px 9px;border-radius:5px}
+@media(max-width:860px){.stat-strip{grid-template-columns:repeat(2,1fr)}}
+</style>
 </head>
 <body>
 
@@ -36,14 +46,21 @@
   </div>
 </header>
 
+
 <main>
 
   <section class="page-header">
     <div class="container">
       <div class="breadcrumb"><a href="index.html">Home</a> / Projects</div>
       <span class="eyebrow">Selected work</span>
-      <h1>Infrastructure at work, across sectors</h1>
-      <p class="hero-sub">A sample of the kind of engagements we take on. Replace these with your real case studies as they're ready to publish.</p>
+      <h1>Platforms that change how institutions work</h1>
+      <p class="hero-sub" style="max-width:62ch">Anyone can build a website. What we build is the system behind it: patients booking doctors and screenings online, hospitals referring patients and sharing scarce resources, and dashboards that give management live data to plan with.</p>
+      <div class="stat-strip">
+        <div><strong>864</strong><span>hospitals in the network database</span></div>
+        <div><strong>30</strong><span>facilities onboarded on the Lagos State pilot</span></div>
+        <div><strong>2</strong><span>cities: Lagos and Abuja</span></div>
+        <div><strong>10+</strong><span>platforms live, built by one team</span></div>
+      </div>
     </div>
   </section>
 
@@ -51,97 +68,137 @@
     <div class="container">
       <div class="filter-row" data-filter-group=".project-card">
         <button class="filter-btn active" data-cat="all">All</button>
-        <button class="filter-btn" data-cat="government">Government</button>
         <button class="filter-btn" data-cat="healthcare">Healthcare</button>
-        <button class="filter-btn" data-cat="finance">Financial Services</button>
-        <button class="filter-btn" data-cat="enterprise">Enterprise</button>
+        <button class="filter-btn" data-cat="government">Government</button>
+        <button class="filter-btn" data-cat="fintech">Fintech &amp; Compliance</button>
+        <button class="filter-btn" data-cat="ai">AI &amp; Automation</button>
       </div>
 
-      <div class="grid grid-3">
-
+      <div class="grid grid-2">
+        <div class="card project-card reveal" data-cat="healthcare">
+          <div class="media-block"><img src="lasaec-referral.png" alt="Lagos Hospital Referral Network screenshot" loading="lazy"></div>
+          <div class="tag-row"><span class="tag">Healthcare</span><span class="tag">Referral network</span><span class="badge">Pilot approved</span></div>
+          <h3>Lagos Hospital Referral Network</h3>
+          <p>A hospital-to-hospital referral and resource-sharing platform. It finds the right facility by specialty first, then ranks by distance, and tracks every referral until the patient outcome is recorded.</p>
+          <ul class="feat-list"><li>Full lifecycle with timestamps and who did each step: Sent, Accepted, In transit, Arrived, Closed, Outcome recorded</li><li>SBAR handover view with response time, working diagnosis, pending tests and an escalation-risk flag</li><li>Auto-assigns the nearest qualifying facility when the first choice is unavailable</li><li>Offline referral by USSD short code for hospitals with poor data coverage</li><li>Shares blood, equipment, ambulances and theatre capacity between facilities</li></ul>
+          <div class="meta-row"><span>30 facilities onboarded &middot; pilot approved by the LASAEC Medical Director</span></div>
+        </div>
+        <div class="card project-card reveal" data-cat="healthcare">
+          <div class="media-block" data-label="Appointments &middot; Screening &middot; Admin dashboard"></div>
+          <div class="tag-row"><span class="tag">Healthcare</span><span class="tag">Patient access</span><span class="badge">Live</span></div>
+          <h3>Orchid Road General Hospital</h3>
+          <p>A Lagos State general hospital moved online: patients book doctors and preventive health screenings from the website, and staff run everything from one dashboard.</p>
+          <ul class="feat-list"><li>Online doctor appointments and screening-package bookings, with no phone queue</li><li>Unified admin dashboard for news, gallery, projects, enquiries, appointments and screenings</li><li>Three-tier role-based access: super admin, content editor and front desk</li><li>When a requested specialty is unavailable, the appointment is automatically checked against the referral network</li><li>Image uploads and 14+ public pages that staff update without a developer</li></ul>
+          <div class="meta-row"><span>orchidroadgeneralhospital.org.ng</span></div>
+        </div>
         <div class="card project-card reveal" data-cat="government">
-          <div class="media-block"><img src="lasaec-website.png" alt="LASAEC website screenshot" loading="lazy"></div>
-          <div class="tag-row"><span class="tag">Government</span><span class="tag">Healthcare</span></div>
-          <h3>LASAEC — Lagos State Accident &amp; Emergency Centre</h3>
-          <p>A full 20+ page institutional website with five independent CMS systems — News, Projects, Friends of LASAEC, Lives Saved, Our People — built on Node/Express and Neon Postgres, with transactional email and JWT-secured admin access.</p>
+          <div class="media-block"><img src="lasaec-website.png" alt="LASAEC Digital Ecosystem screenshot" loading="lazy"></div>
+          <div class="tag-row"><span class="tag">Government</span><span class="tag">Healthcare</span><span class="badge">Live</span></div>
+          <h3>LASAEC Digital Ecosystem</h3>
+          <p>The full online presence of the Lagos State Accident &amp; Emergency Centre, run as a platform rather than a brochure site.</p>
+          <ul class="feat-list"><li>20+ pages with five independent content systems: News, Projects, Friends of LASAEC, Lives Saved, Our People</li><li>Multiple admin dashboards with a complete Node/Postgres backend</li><li>Transactional email, analytics, rate limiting and uptime monitoring</li><li>The architecture and design system reused for other Lagos State hospitals</li></ul>
           <div class="meta-row"><span>lasaec.org.ng</span></div>
         </div>
-
-        <div class="card project-card reveal" data-cat="government">
-          <div class="media-block"><img src="lasaec-referral.png" alt="LASAEC Referral Network screenshot" loading="lazy"></div>
-          <div class="tag-row"><span class="tag">Government</span><span class="tag">Healthcare</span></div>
-          <h3>LASAEC Referral Network Platform</h3>
-          <p>A specialty-first hospital referral system with distance-based facility ranking across all 30 onboarded facilities, live status dashboards, and accountability tracking — rebuilt around private-hospital onboarding first.</p>
-          <div class="meta-row"><span>Lagos State Accident &amp; Emergency Centre</span></div>
-        </div>
-
         <div class="card project-card reveal" data-cat="healthcare">
-          <div class="media-block" data-label="Placeholder image — swap in a real project screenshot"></div>
-          <div class="tag-row"><span class="tag">Healthcare</span></div>
-          <h3>Medical Guild Lagos</h3>
-          <p>A nine-page institutional website matching the Lagos State health family design system, giving the Guild a professional public presence consistent with the wider state health infrastructure.</p>
-          <div class="meta-row"><span>Medical Guild Lagos</span></div>
+          <div class="media-block" data-label="Resource sharing &middot; Verified facilities"></div>
+          <div class="tag-row"><span class="tag">Healthcare</span><span class="tag">Network</span><span class="badge">Onboarding</span></div>
+          <h3>Private Hospital Resource-Sharing Network</h3>
+          <p>A network that lets hospitals concentrate on what they do best and rely on each other for the rest, built for private facilities with open onboarding.</p>
+          <ul class="feat-list"><li>864 hospitals in the facility database</li><li>Self-registration with manual verification against the HEFAMAA licence number</li><li>Tiered visibility: facilities signal accepting or not accepting per specialty without exposing raw bed counts</li><li>Resource sharing beyond referrals: blood, scarce medicines, theatres and recovery rooms</li></ul>
+          <div class="meta-row"><span>Lagos &middot; onboarding now</span></div>
         </div>
-
-        <div class="card project-card reveal" data-cat="government">
-          <div class="media-block" data-label="Placeholder image — swap in a real project screenshot"></div>
-          <div class="tag-row"><span class="tag">Government</span><span class="tag">Workflow Automation</span></div>
-          <h3>LSHSC Recruitment Portal</h3>
-          <p>An end-to-end recruitment platform with CV and credentials upload, an admin dashboard for bulk interview invitations, and AI-generated board reports drawn from aggregated statistics.</p>
-          <div class="meta-row"><span>Lagos State Health Service Commission</span></div>
-        </div>
-
-        <div class="card project-card reveal" data-cat="enterprise">
-          <div class="media-block" data-label="Placeholder image — swap in a real project screenshot"></div>
-          <div class="tag-row"><span class="tag">Enterprise</span><span class="tag">Digital Operations</span></div>
-          <h3>ZoneOps</h3>
-          <p>A free-zone compliance and stakeholder management platform covering six operational modules, built to support onboarding and reporting for organizations operating within free trade zones.</p>
-          <div class="meta-row"><span>Built for Alaro City / Rendeavour outreach</span></div>
-        </div>
-
-        <div class="card project-card reveal" data-cat="enterprise">
-          <div class="media-block" data-label="Placeholder image — swap in a real project screenshot"></div>
-          <div class="tag-row"><span class="tag">Enterprise</span></div>
-          <h3>Fortified City Ltd</h3>
-          <p>A premium, minimalist website rebuild with a Node/Express backend, transactional email, and a news management CMS for infrastructure and facilities-management advisory work.</p>
-          <div class="meta-row"><span>fortifiedcitylimited.com</span></div>
-        </div>
-
-        <div class="card project-card reveal" data-cat="finance">
-          <div class="media-block" data-label="Placeholder image — swap in a real project screenshot"></div>
-          <div class="tag-row"><span class="tag">Financial Services</span></div>
-          <h3>RoyalSplit</h3>
-          <p>A royalty split and automated payout platform for African music collaborators, with per-release dedicated virtual accounts that split incoming payments automatically on deposit.</p>
-          <div class="meta-row"><span>Music royalty payouts</span></div>
-        </div>
-
-        <div class="card project-card reveal" data-cat="finance">
-          <div class="media-block" data-label="Placeholder image — swap in a real project screenshot"></div>
-          <div class="tag-row"><span class="tag">Financial Services</span></div>
-          <h3>AfriFlow</h3>
-          <p>A payment orchestration API built for reconciliation and audit-readiness — transaction initialization, webhook verification, and automated reconciliation of pending transactions.</p>
-          <div class="meta-row"><span>Payment orchestration</span></div>
-        </div>
-
       </div>
 
-      <div class="note-box">Screenshots are placeholders — swap in real project images once you have them. Descriptions are drawn from actual delivered work; update or expand as new projects launch.</div>
+      <div class="section-head reveal" style="margin:64px 0 28px">
+        <span class="eyebrow">More platforms</span>
+        <h2>Compliance, payments and automation</h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="card project-card reveal" data-cat="healthcare">
+          
+          <div class="tag-row"><span class="tag">Healthcare</span><span class="tag">Government</span><span class="badge">Presented</span></div>
+          <h3>Abuja Referral Network</h3>
+          <p>The referral platform adapted for the Federal Capital Territory, with its own database and national branding.</p>
+          <ul class="feat-list"><li>17 FCT and federal hospitals loaded</li><li>Presented to the FCT Hospitals Management Board</li><li>SMS/USSD offline route in progress</li></ul>
+          <div class="meta-row"><span>Abuja</span></div>
+        </div>
+        <div class="card project-card reveal" data-cat="ai">
+          
+          <div class="tag-row"><span class="tag">Government</span><span class="tag">AI</span><span class="badge">Live</span></div>
+          <h3>LSHSC Recruitment Portal</h3>
+          <p>End-to-end hiring for a state service commission: applications, documents, shortlisting and interviews.</p>
+          <ul class="feat-list"><li>Secure document storage for applicants</li><li>Bulk interview invitations by email and SMS</li><li>AI-generated board reports for decision makers</li></ul>
+          <div class="meta-row"><span>lshsc-site.onrender.com</span></div>
+        </div>
+        <div class="card project-card reveal" data-cat="fintech">
+          
+          <div class="tag-row"><span class="tag">Compliance</span><span class="tag">AI</span><span class="badge">Live prototype</span></div>
+          <h3>CBN Data Localization Audit Tool</h3>
+          <p>A self-assessment tool that turns a questionnaire into a structured compliance gap report for payment companies.</p>
+          <ul class="feat-list"><li>Questionnaire aligned to CBN circular PSS/DIR/PUB/CIR/001/004</li><li>AI-written gap reports with a person in the loop</li><li>Demo requested by the CBN Payments System Supervision Department</li></ul>
+          <div class="meta-row"><span>cbn-compliance-audit.onrender.com</span></div>
+        </div>
+        <div class="card project-card reveal" data-cat="fintech">
+          
+          <div class="tag-row"><span class="tag">Fintech</span></div>
+          <h3>AfriFlow</h3>
+          <p>A payment orchestration API built for audit-readiness in the Nigerian regulatory context.</p>
+          <ul class="feat-list"><li>Paystack integration with HMAC-verified webhooks</li><li>Reconciliation of pending transactions</li><li>Rate limiting and an audit trail</li></ul>
+          <div class="meta-row"><span>API platform</span></div>
+        </div>
+        <div class="card project-card reveal" data-cat="fintech">
+          
+          <div class="tag-row"><span class="tag">Fintech</span><span class="tag">Creative economy</span></div>
+          <h3>RoyalSplit</h3>
+          <p>Royalty splitting and automatic payouts for African music collaborators.</p>
+          <ul class="feat-list"><li>Agree splits once, pay everyone automatically</li><li>Paystack-powered payouts</li><li>Submitted to the Founders Fund Africa Creative Economy Accelerator</li></ul>
+          <div class="meta-row"><span>royalsplit-frontend.onrender.com</span></div>
+        </div>
+        <div class="card project-card reveal" data-cat="government">
+          
+          <div class="tag-row"><span class="tag">Government</span><span class="tag">Compliance</span></div>
+          <h3>ZoneOps</h3>
+          <p>Compliance and stakeholder management for free zone operators.</p>
+          <ul class="feat-list"><li>Tracks tenant compliance obligations</li><li>One view of stakeholders and approvals</li><li>Proposal prepared for a major free zone developer</li></ul>
+          <div class="meta-row"><span>zoneops.onrender.com</span></div>
+        </div>
+        <div class="card project-card reveal" data-cat="ai">
+          
+          <div class="tag-row"><span class="tag">AI</span><span class="tag">Diagnostics</span><span class="badge">Live</span></div>
+          <h3>Hesitation Diagnostic</h3>
+          <p>A team diagnostic that turns survey responses into an AI-written report.</p>
+          <ul class="feat-list"><li>AI-generated team reports</li><li>Automatic three-month re-test reminders</li><li>Launched on Product Hunt</li></ul>
+          <div class="meta-row"><span>hesitationdiagnostic.com</span></div>
+        </div>
+      </div>
+
+      <div class="reveal" style="margin-top:56px">
+        <span class="eyebrow">In development</span>
+        <div class="pill-row" style="margin-top:14px">
+          <span class="pill">FHIR R4 health data backbone</span>
+          <span class="pill">Nigeria-hosted multi-tenant data platform</span>
+          <span class="pill">Insurance exchange for cross-hospital referrals</span>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section style="padding-top:0;">
+  <section class="section-alt">
     <div class="container">
       <div class="cta-band reveal">
         <div>
-          <h3>Have a project in mind?</h3>
-          <p style="margin-bottom:0;">Tell us about your systems and where the friction is.</p>
+          <h3>Investor, hospital or institution?</h3>
+          <p style="margin-bottom:0">We build a working prototype around your problem and send it for review.</p>
         </div>
         <div class="btn-row">
-          <a href="appointment.html" class="btn btn-primary">Book an appointment</a>
+          <a href="partner.html" class="btn btn-primary">Partner with us</a>
+          <a href="appointment.html" class="btn btn-ghost">Book a conversation</a>
         </div>
       </div>
     </div>
   </section>
+
+</main>
 
 </main>
 
