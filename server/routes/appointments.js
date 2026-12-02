@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { pool } = require('../db');
+const { requireAdmin } = require('../auth');
 const { sendClientConfirmation, sendAdminNotification } = require('../mailer');
 
 const ALL_SLOTS = [
@@ -71,16 +72,32 @@ router.post('/', async (req, res) => {
   }
 });
 
-router.get('/', async (req, res) => {
-  if (!process.env.ADMIN_KEY || req.header('x-admin-key') !== process.env.ADMIN_KEY) {
-    return res.status(401).json({ error: 'Unauthorized.' });
-  }
+router.get('/', requireAdmin, async (req, res) => {
   try {
     const result = await pool.query(`SELECT * FROM appointments ORDER BY date DESC, time_slot ASC`);
     res.json({ count: result.rows.length, appointments: result.rows });
   } catch (err) {
     console.error('Listing appointments failed:', err.message);
     res.status(500).json({ error: 'Could not list appointments right now.' });
+  }
+});
+
+const APPOINTMENT_STATUSES = ['pending', 'confirmed', 'completed', 'cancelled'];
+
+router.patch('/:id', requireAdmin, async (req, res) => {
+  const id = Number(req.params.id);
+  const { status } = req.body || {};
+  if (!Number.isInteger(id)) return res.status(400).json({ error: 'Invalid id.' });
+  if (!APPOINTMENT_STATUSES.includes(status)) {
+    return res.status(400).json({ error: `Status must be one of: ${APPOINTMENT_STATUSES.join(', ')}.` });
+  }
+  try {
+    const result = await pool.query(`UPDATE appointments SET status = $1 WHERE id = $2 RETURNING *`, [status, id]);
+    if (result.rows.length === 0) return res.status(404).json({ error: 'Appointment not found.' });
+    res.json({ success: true, appointment: result.rows[0] });
+  } catch (err) {
+    console.error('Updating appointment failed:', err.message);
+    res.status(500).json({ error: 'Could not update the appointment right now.' });
   }
 });
 

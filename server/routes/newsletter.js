@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { pool } = require('../db');
+const { requireAdmin } = require('../auth');
 const { sendNewsletterWelcome } = require('../mailer');
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -31,10 +32,7 @@ router.post('/', async (req, res) => {
   }
 });
 
-router.get('/', async (req, res) => {
-  if (!process.env.ADMIN_KEY || req.header('x-admin-key') !== process.env.ADMIN_KEY) {
-    return res.status(401).json({ error: 'Unauthorized.' });
-  }
+router.get('/', requireAdmin, async (req, res) => {
   try {
     const result = await pool.query(`SELECT * FROM newsletter_subscribers ORDER BY subscribed_at DESC`);
     res.json({ count: result.rows.length, subscribers: result.rows });

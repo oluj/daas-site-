@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { pool } = require('../db');
+const { requireAdmin } = require('../auth');
 const { sendPartnerConfirmation, sendPartnerAdminNotification } = require('../mailer');
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -37,16 +38,32 @@ router.post('/', async (req, res) => {
   }
 });
 
-router.get('/', async (req, res) => {
-  if (!process.env.ADMIN_KEY || req.header('x-admin-key') !== process.env.ADMIN_KEY) {
-    return res.status(401).json({ error: 'Unauthorized.' });
-  }
+router.get('/', requireAdmin, async (req, res) => {
   try {
     const result = await pool.query(`SELECT * FROM partner_inquiries ORDER BY created_at DESC`);
     res.json({ count: result.rows.length, inquiries: result.rows });
   } catch (err) {
     console.error('Listing partner inquiries failed:', err.message);
     res.status(500).json({ error: 'Could not list inquiries right now.' });
+  }
+});
+
+const INQUIRY_STATUSES = ['new', 'read', 'replied', 'closed'];
+
+router.patch('/:id', requireAdmin, async (req, res) => {
+  const id = Number(req.params.id);
+  const { status } = req.body || {};
+  if (!Number.isInteger(id)) return res.status(400).json({ error: 'Invalid id.' });
+  if (!INQUIRY_STATUSES.includes(status)) {
+    return res.status(400).json({ error: `Status must be one of: ${INQUIRY_STATUSES.join(', ')}.` });
+  }
+  try {
+    const result = await pool.query(`UPDATE partner_inquiries SET status = $1 WHERE id = $2 RETURNING *`, [status, id]);
+    if (result.rows.length === 0) return res.status(404).json({ error: 'Inquiry not found.' });
+    res.json({ success: true, inquiry: result.rows[0] });
+  } catch (err) {
+    console.error('Updating inquiry failed:', err.message);
+    res.status(500).json({ error: 'Could not update the inquiry right now.' });
   }
 });
 

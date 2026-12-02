@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin — Data As A Service Ltd</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body{min-height:100vh}
+  .adm-bar{position:sticky;top:0;z-index:50;background:rgba(9,13,23,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  .adm-bar .inner{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .adm-brand{display:flex;align-items:center;gap:12px;font-family:var(--f-display);font-weight:700}
+  .adm-brand img{width:34px;height:34px;border-radius:8px;border:1px solid var(--border-strong)}
+  .adm-brand small{display:block;font-family:var(--f-mono);font-weight:400;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-mute)}
+  .adm-actions{display:flex;gap:10px}
+  .adm-wrap{max-width:1100px;margin:0 auto;padding:28px 20px 80px}
+  .adm-wrap section{padding:0}
+  .btn-sm{padding:9px 16px;font-size:13px}
+  .login{max-width:420px;margin:12vh auto 0;background:var(--panel);border:1px solid var(--border-strong);border-radius:14px;padding:32px}
+  .login h1{font-size:26px;margin-bottom:8px}
+  .login p{margin-bottom:20px}
+  .login input,.adm-search,.adm-select{width:100%;background:var(--bg-alt);color:var(--text);border:1px solid var(--border-strong);border-radius:8px;padding:12px 14px;font:inherit;font-size:15px}
+  .login input:focus,.adm-search:focus,.adm-select:focus{outline:none;border-color:var(--cyan)}
+  .login .err{color:#ff8a8a;font-size:13.5px;margin:10px 0 0;min-height:18px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+  .stat{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px}
+  .stat b{display:block;font-family:var(--f-display);font-size:30px;color:var(--amber);line-height:1.1}
+  .stat span{font-size:13px;color:var(--text-dim)}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .tab{background:transparent;color:var(--text-dim);border:1px solid var(--border-strong);border-radius:8px;padding:9px 16px;font:inherit;font-size:14px;cursor:pointer}
+  .tab.active{color:var(--bg);background:var(--amber);border-color:var(--amber);font-weight:600}
+  .tools{display:grid;grid-template-columns:1fr 200px auto;gap:10px;margin-bottom:18px}
+  .list{display:flex;flex-direction:column;gap:12px}
+  .item{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 20px}
+  .item.is-new{border-color:rgba(240,169,62,.45)}
+  .item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .item h3{font-size:17px;margin:0 0 4px}
+  .item .meta{font-size:13px;color:var(--text-mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+  .item .meta a{color:var(--cyan)}
+  .item .msg{margin:14px 0 0;color:var(--text-dim);white-space:pre-wrap;word-break:break-word;font-size:14.5px;line-height:1.6}
+  .item .msg.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .item .more{background:none;border:0;color:var(--cyan);font:inherit;font-size:13px;padding:6px 0 0;cursor:pointer}
+  .item .row{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+  .adm-select.small{width:auto;padding:8px 10px;font-size:13.5px}
+  .chip{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:4px 9px;border-radius:5px;background:var(--cyan-soft);color:var(--cyan)}
+  .chip.warn{background:var(--amber-soft);color:var(--amber)}
+  .empty,.loading{text-align:center;color:var(--text-mute);padding:48px 0}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--panel-light);border:1px solid var(--border-strong);padding:11px 18px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+  .toast.show{opacity:1}
+  .hidden{display:none!important}
+  @media (max-width:640px){
+    .stats{grid-template-columns:1fr 1fr 1fr;gap:8px}
+    .stat{padding:12px}.stat b{font-size:22px}
+    .tools{grid-template-columns:1fr}
+    .adm-brand small{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="adm-bar">
+  <div class="inner">
+    <div class="adm-brand"><img src="logo.png" alt=""><div>Admin<small>Messages &amp; requests</small></div></div>
+    <div class="adm-actions hidden" id="actions">
+      <button class="btn btn-ghost btn-sm" id="refresh" type="button">Refresh</button>
+      <button class="btn btn-ghost btn-sm" id="logout" type="button">Log out</button>
+    </div>
+  </div>
+</header>
+
+<main class="adm-wrap">
+
+  <form class="login" id="login">
+    <h1>Admin sign in</h1>
+    <p>Enter the admin key to view appointment requests, partner inquiries and newsletter sign-ups.</p>
+    <input type="password" id="key" placeholder="Admin key" autocomplete="current-password" required>
+    <div class="err" id="loginErr" role="alert"></div>
+    <button class="btn btn-primary" style="margin-top:14px;width:100%" type="submit">Sign in</button>
+  </form>
+
+  <section id="app" class="hidden">
+    <div class="stats">
+      <div class="stat"><b id="sNew">0</b><span>Pending appointments</span></div>
+      <div class="stat"><b id="sPartner">0</b><span>New partner inquiries</span></div>
+      <div class="stat"><b id="sSubs">0</b><span>Newsletter subscribers</span></div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="appointments" type="button">Appointments</button>
+      <button class="tab" data-tab="partners" type="button">Partner inquiries</button>
+      <button class="tab" data-tab="newsletter" type="button">Subscribers</button>
+    </div>
+
+    <div class="tools">
+      <input class="adm-search" id="search" type="search" placeholder="Search name, organization, email or message">
+      <select class="adm-select" id="statusFilter" aria-label="Filter by status"></select>
+      <button class="btn btn-ghost btn-sm" id="csv" type="button">Export CSV</button>
+    </div>
+
+    <div class="list" id="list"><div class="loading">Loading…</div></div>
+  </section>
+
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  var STORE = 'daas_admin_key';
+  var STATUSES = {
+    appointments: ['pending', 'confirmed', 'completed', 'cancelled'],
+    partners: ['new', 'read', 'replied', 'closed']
+  };
+  var data = { appointments: [], partners: [], newsletter: [] };
+  var tab = 'appointments';
+  var key = '';
+
+  var $ = function (id) { return document.getElementById(id); };
+  function getKey() { try { return sessionStorage.getItem(STORE) || ''; } catch (e) { return ''; } }
+  function setKey(v) { try { if (v) sessionStorage.setItem(STORE, v); else sessionStorage.removeItem(STORE); } catch (e) {} }
+
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+
+  function api(path, opts) {
+    opts = opts || {};
+    opts.headers = Object.assign({ 'x-admin-key': key }, opts.headers || {});
+    return fetch(path, opts).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (body) {
+        if (!r.ok) { var e = new Error(body.error || ('Request failed (' + r.status + ')')); e.status = r.status; throw e; }
+        return body;
+      });
+    });
+  }
+
+  function el(tag, attrs, children) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === 'text') n.textContent = attrs[k];
+      else if (k === 'class') n.className = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    });
+    (children || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+
+  function fmtDate(s) {
+    var d = new Date(s); if (isNaN(d)) return s || '';
+    return d.toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  }
+
+  function load() {
+    $('list').replaceChildren(el('div', { class: 'loading', text: 'Loading…' }));
+    return Promise.all([
+      api('/api/appointments'), api('/api/partners'), api('/api/newsletter')
+    ]).then(function (res) {
+      data.appointments = res[0].appointments || [];
+      data.partners = res[1].inquiries || [];
+      data.newsletter = res[2].subscribers || [];
+      showApp(); render();
+    });
+  }
+
+  function showApp() {
+    $('login').classList.add('hidden');
+    $('app').classList.remove('hidden');
+    $('actions').classList.remove('hidden');
+  }
+  function showLogin(msg) {
+    $('app').classList.add('hidden');
+    $('actions').classList.add('hidden');
+    $('login').classList.remove('hidden');
+    $('loginErr').textContent = msg || '';
+  }
+
+  function updateStats() {
+    $('sNew').textContent = data.appointments.filter(function (a) { return a.status === 'pending'; }).length;
+    $('sPartner').textContent = data.partners.filter(function (p) { return p.status === 'new'; }).length;
+    $('sSubs').textContent = data.newsletter.length;
+  }
+
+  function setupFilter() {
+    var f = $('statusFilter'); var list = STATUSES[tab];
+    f.replaceChildren();
+    if (!list) { f.classList.add('hidden'); return; }
+    f.classList.remove('hidden');
+    f.appendChild(el('option', { value: '', text: 'All statuses' }));
+    list.forEach(function (s) { f.appendChild(el('option', { value: s, text: s.charAt(0).toUpperCase() + s.slice(1) })); });
+  }
+
+  function matches(row, q) {
+    if (!q) return true;
+    return Object.keys(row).some(function (k) { return String(row[k] == null ? '' : row[k]).toLowerCase().indexOf(q) !== -1; });
+  }
+
+  function statusSelect(kind, row) {
+    var sel = el('select', { class: 'adm-select small', 'aria-label': 'Status' });
+    STATUSES[kind].forEach(function (s) {
+      var o = el('option', { value: s, text: s.charAt(0).toUpperCase() + s.slice(1) });
+      if (row.status === s) o.selected = true;
+      sel.appendChild(o);
+    });
+    sel.addEventListener('change', function () {
+      var prev = row.status, next = sel.value;
+      api('/api/' + kind + '/' + row.id, {
+        method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status: next })
+      }).then(function () { row.status = next; updateStats(); render(); toast('Status updated'); })
+        .catch(function (e) { sel.value = prev; toast(e.message); });
+    });
+    return sel;
+  }
+
+  function message(text) {
+    var wrap = el('div', {});
+    var p = el('p', { class: 'msg clamp', text: text || '' });
+    wrap.appendChild(p);
+    if ((text || '').length > 160 || (text || '').split('\n').length > 3) {
+      var b = el('button', { class: 'more', type: 'button', text: 'Show more' });
+      b.addEventListener('click', function () {
+        var open = p.classList.toggle('clamp'); b.textContent = open ? 'Show more' : 'Show less';
+      });
+      wrap.appendChild(b);
+    }
+    return wrap;
+  }
+
+  function appointmentCard(a) {
+    var pending = a.status === 'pending';
+    return el('article', { class: 'item' + (pending ? ' is-new' : '') }, [
+      el('div', { class: 'item-top' }, [
+        el('div', {}, [
+          el('h3', { text: a.name + ' — ' + a.organization }),
+          el('div', { class: 'meta' }, [
+            el('span', { text: a.date + ' · ' + a.time_slot + ' WAT' }),
+            el('a', { href: 'mailto:' + a.email, text: a.email }),
+            el('a', { href: 'tel:' + a.phone, text: a.phone })
+          ])
+        ]),
+        el('span', { class: 'chip' + (pending ? ' warn' : ''), text: a.interest })
+      ]),
+      message(a.message),
+      el('div', { class: 'row' }, [statusSelect('appointments', a), el('span', { class: 'meta', text: 'Received ' + fmtDate(a.created_at) })])
+    ]);
+  }
+
+  function partnerCard(p) {
+    var isNew = p.status === 'new';
+    return el('article', { class: 'item' + (isNew ? ' is-new' : '') }, [
+      el('div', { class: 'item-top' }, [
+        el('div', {}, [
+          el('h3', { text: p.name + ' — ' + p.organization }),
+          el('div', { class: 'meta' }, [el('a', { href: 'mailto:' + p.email, text: p.email }), el('span', { text: 'Received ' + fmtDate(p.created_at) })])
+        ]),
+        el('span', { class: 'chip' + (isNew ? ' warn' : ''), text: p.partnership_type })
+      ]),
+      message(p.message),
+      el('div', { class: 'row' }, [statusSelect('partners', p)])
+    ]);
+  }
+
+  function subscriberCard(s) {
+    return el('article', { class: 'item' }, [
+      el('div', { class: 'item-top' }, [
+        el('a', { href: 'mailto:' + s.email, text: s.email, style: 'color:var(--cyan)' }),
+        el('span', { class: 'meta', text: 'Joined ' + fmtDate(s.subscribed_at) })
+      ])
+    ]);
+  }
+
+  function current() {
+    var q = $('search').value.trim().toLowerCase();
+    var st = $('statusFilter').value;
+    return data[tab].filter(function (r) { return (!st || r.status === st) && matches(r, q); });
+  }
+
+  function render() {
+    updateStats();
+    var rows = current(), list = $('list');
+    list.replaceChildren();
+    if (!rows.length) { list.appendChild(el('div', { class: 'empty', text: 'Nothing here yet.' })); return; }
+    var make = tab === 'appointments' ? appointmentCard : tab === 'partners' ? partnerCard : subscriberCard;
+    rows.forEach(function (r) { list.appendChild(make(r)); });
+  }
+
+  function csvCell(v) { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  function exportCsv() {
+    var rows = current();
+    if (!rows.length) { toast('Nothing to export'); return; }
+    var cols = Object.keys(rows[0]);
+    var out = [cols.join(',')].concat(rows.map(function (r) { return cols.map(function (c) { return csvCell(r[c]); }).join(','); })).join('\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['﻿' + out], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'daas-' + tab + '-' + new Date().toISOString().slice(0, 10) + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  function start(k) {
+    key = k;
+    return load().then(function () { setKey(k); }).catch(function (e) {
+      setKey(''); key = '';
+      showLogin(e.status === 401 ? 'That key is not correct.' : e.message);
+    });
+  }
+
+  $('login').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    $('loginErr').textContent = '';
+    start($('key').value.trim());
+  });
+  $('logout').addEventListener('click', function () { setKey(''); key = ''; $('key').value = ''; showLogin(''); });
+  $('refresh').addEventListener('click', function () { load().then(function () { toast('Refreshed'); }).catch(function (e) { toast(e.message); }); });
+  $('search').addEventListener('input', render);
+  $('statusFilter').addEventListener('change', render);
+  $('csv').addEventListener('click', exportCsv);
+  document.querySelectorAll('.tab').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.tab').forEach(function (x) { x.classList.remove('active'); });
+      b.classList.add('active'); tab = b.getAttribute('data-tab');
+      $('search').value = ''; setupFilter(); render();
+    });
+  });
+
+  setupFilter();
+  var saved = getKey();
+  if (saved) start(saved);
+})();
+</script>
+</body>
+</html>
