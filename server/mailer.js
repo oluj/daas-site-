@@ -1,6 +1,6 @@
 const nodemailer = require('nodemailer');
 
-const transporter = nodemailer.createTransport({
+const smtp = nodemailer.createTransport({
   host: process.env.SMTP_HOST,
   port: Number(process.env.SMTP_PORT || 587),
   secure: Number(process.env.SMTP_PORT) === 465,
@@ -14,6 +14,33 @@ const transporter = nodemailer.createTransport({
   greetingTimeout: 8000,
   socketTimeout: 10000,
 });
+
+// If RESEND_API_KEY is set, mail goes out over Resend's HTTPS API (works on
+// hosts that block SMTP). Otherwise it falls back to SMTP as before.
+// EMAIL_FROM must be an address on a domain verified in Resend,
+// e.g.  Data As A Service <hello@send.dataasaservice.xyz>
+const transporter = {
+  async sendMail(msg) {
+    const key = process.env.RESEND_API_KEY;
+    if (!key) return smtp.sendMail(msg);
+
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: process.env.EMAIL_FROM || msg.from,
+        to: [msg.to],
+        subject: msg.subject,
+        text: msg.text,
+        reply_to: process.env.EMAIL_REPLY_TO || process.env.ADMIN_EMAIL || undefined,
+      }),
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!res.ok) {
+      throw new Error(`Resend ${res.status}: ${(await res.text()).slice(0, 200)}`);
+    }
+  },
+};
 
 async function sendClientConfirmation(booking) {
   await transporter.sendMail({
