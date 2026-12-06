@@ -39,6 +39,7 @@ const transporter = {
     if (!res.ok) {
       throw new Error(`Resend ${res.status}: ${(await res.text()).slice(0, 200)}`);
     }
+    console.log(`Email sent via Resend to ${msg.to}`);
   },
 };
 
@@ -132,7 +133,21 @@ async function sendNewsletterWelcome(subscriber) {
   });
 }
 
+// Sends one test email and reports which route was used. Used by the
+// admin-only /api/admin/email-test endpoint.
+async function sendTestEmail(to) {
+  const via = process.env.RESEND_API_KEY ? 'resend' : 'smtp';
+  await transporter.sendMail({
+    from: process.env.EMAIL_FROM || process.env.SMTP_FROM || process.env.SMTP_USER,
+    to,
+    subject: 'Test email from the Data As A Service site',
+    text: 'If you can read this, email sending works.',
+  });
+  return via;
+}
+
 module.exports = {
+  sendTestEmail,
   sendClientConfirmation,
   sendAdminNotification,
   sendPartnerConfirmation,

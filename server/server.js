@@ -6,6 +6,7 @@ const { initDb } = require('./db');
 const appointmentsRouter = require('./routes/appointments');
 const partnersRouter = require('./routes/partners');
 const newsletterRouter = require('./routes/newsletter');
+const emailTestRouter = require('./routes/emailtest');
 
 const app = express();
 app.set('trust proxy', 1);
@@ -17,6 +18,7 @@ app.use(express.json());
 app.use('/api/appointments', appointmentsRouter);
 app.use('/api/partners', partnersRouter);
 app.use('/api/newsletter', newsletterRouter);
+app.use('/api/admin/email-test', emailTestRouter);
 
 // Serve the site itself (index.html, style.css, script.js, and the
 // other pages live one directory up from /server).
