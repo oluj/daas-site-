@@ -18,11 +18,8 @@ router.post('/', async (req, res) => {
 
     if (existing.rows.length === 0) {
       await pool.query(`INSERT INTO newsletter_subscribers (email) VALUES ($1)`, [email]);
-      try {
-        await sendNewsletterWelcome({ email });
-      } catch (err) {
-        console.error('Email send failed:', err.message);
-      }
+      sendNewsletterWelcome({ email })
+        .catch(err => console.error('Email send failed:', err.message));
     }
 
     res.status(201).json({ success: true });

@@ -58,12 +58,9 @@ router.post('/', async (req, res) => {
     );
     const booking = { id: insert.rows[0].id, name, organization, email, phone, interest, date, time_slot, message };
 
-    try {
-      await sendClientConfirmation(booking);
-      await sendAdminNotification(booking);
-    } catch (err) {
-      console.error('Email send failed:', err.message);
-    }
+    // Reply to the visitor now; send the emails in the background.
+    Promise.all([sendClientConfirmation(booking), sendAdminNotification(booking)])
+      .catch(err => console.error('Email send failed:', err.message));
 
     res.status(201).json({ success: true, id: booking.id });
   } catch (err) {

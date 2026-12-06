@@ -8,6 +8,11 @@ const transporter = nodemailer.createTransport({
     user: process.env.SMTP_USER,
     pass: process.env.SMTP_PASS,
   },
+  // Fail fast instead of hanging: some hosts (including Render's free tier)
+  // block outbound SMTP, and without these a send can stall for minutes.
+  connectionTimeout: 8000,
+  greetingTimeout: 8000,
+  socketTimeout: 10000,
 });
 
 async function sendClientConfirmation(booking) {

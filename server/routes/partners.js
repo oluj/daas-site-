@@ -24,12 +24,9 @@ router.post('/', async (req, res) => {
     );
     const inquiry = { id: insert.rows[0].id, name, organization, email, partnership_type, message };
 
-    try {
-      await sendPartnerConfirmation(inquiry);
-      await sendPartnerAdminNotification(inquiry);
-    } catch (err) {
-      console.error('Email send failed:', err.message);
-    }
+    // Reply to the visitor now; send the emails in the background.
+    Promise.all([sendPartnerConfirmation(inquiry), sendPartnerAdminNotification(inquiry)])
+      .catch(err => console.error('Email send failed:', err.message));
 
     res.status(201).json({ success: true, id: inquiry.id });
   } catch (err) {
